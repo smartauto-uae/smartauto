@@ -12,6 +12,7 @@ This version has breaking changes- APIs, conventions, and file structure may all
 - any `tel:` link -> `call_click` (automatic)
 - any WhatsApp link (`wa.me`, `wa.link`, `whatsapp.com`) -> `whatsapp_click` (automatic)
 - any **Book** button -> add `data-track="book"` (or `track="book"` on `GoldBtn` / `OutlineBtn`) -> `book_click`. A Book button that links to WhatsApp counts as Book only, not WhatsApp too.
+- The rule is the button text: if it says Book or Quote, add `data-track="book"` (including "Book on WhatsApp" and "Book via WhatsApp"). If it says only WhatsApp or chat, leave it untagged (or `data-track="whatsapp"`) so it counts as WhatsApp.
 - Do NOT tag links that only go to `/contact` or `/contact-us`. The form send counts instead (`submitLeadToWhatsApp` in `lib/leadToWhatsApp.ts` pushes `book_click` with `method: "form"`).
 - Never call `track()` for something the listener already catches, or one tap will count twice.
 <!-- END:tracking-rules -->

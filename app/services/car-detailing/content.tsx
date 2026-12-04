@@ -348,7 +348,7 @@ export default function CarDetailingPage() {
                       </li>
                     ))}
                   </ul>
-                  <a href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-[13px] font-semibold text-black transition-all mt-auto" style={{ background: goldGrad }}>
+                  <a data-track="book" href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-[13px] font-semibold text-black transition-all mt-auto" style={{ background: goldGrad }}>
                     Book This Package <ArrowRight size={13} />
                   </a>
                 </div>
@@ -383,7 +383,7 @@ export default function CarDetailingPage() {
                 </li>
               ))}
             </ul>
-            <a href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-black" style={{ background: goldGrad }}>
+            <a data-track="book" href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-black" style={{ background: goldGrad }}>
               Book Car Polishing <ArrowRight size={15} />
             </a>
           </motion.div>
@@ -425,7 +425,7 @@ export default function CarDetailingPage() {
                 ].map((step) => <p key={step} className="text-white/45 text-[12px]">{step}</p>)}
               </div>
             </div>
-            <a href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-black" style={{ background: goldGrad }}>
+            <a data-track="book" href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-black" style={{ background: goldGrad }}>
               Book Headlight Restoration <ArrowRight size={15} />
             </a>
           </motion.div>
@@ -470,7 +470,7 @@ export default function CarDetailingPage() {
                 ))}
               </div>
             </div>
-            <a href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-black" style={{ background: goldGrad }}>
+            <a data-track="book" href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-black" style={{ background: goldGrad }}>
               Book Exterior Detail <ArrowRight size={15} />
             </a>
           </motion.div>

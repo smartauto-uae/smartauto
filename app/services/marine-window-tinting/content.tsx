@@ -234,7 +234,7 @@ export default function MarineTintingPage() {
               ))}
             </div>
             <div className="flex gap-3 flex-wrap">
-              <a
+              <a data-track="book"
                 href="https://wa.me/971567269666"
                 target="_blank"
                 rel="noopener noreferrer"

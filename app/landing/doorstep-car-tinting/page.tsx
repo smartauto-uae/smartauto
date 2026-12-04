@@ -265,7 +265,7 @@ function CountdownTimer() {
 function CTAButtons({ stacked = false }: { stacked?: boolean }) {
   return (
     <div className={`flex ${stacked ? "flex-col sm:flex-row" : "flex-col sm:flex-row"} flex-wrap items-center gap-4`}>
-      <a
+      <a data-track="book"
         href={WA_LINK}
         target="_blank"
         rel="noopener noreferrer"
@@ -302,7 +302,7 @@ function StickyBar() {
           </div>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <a
+          <a data-track="book"
             href={WA_LINK}
             target="_blank"
             rel="noopener noreferrer"
@@ -651,7 +651,7 @@ export default function WindowTintingPage() {
                   <span style={{ color: gold, fontWeight: 700 }}>15% offer</span>{" "}
                   when you book your free slot today.
                 </div>
-                <a
+                <a data-track="book"
                   href={WA_LINK}
                   target="_blank"
                   rel="noopener noreferrer"

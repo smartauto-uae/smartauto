@@ -439,7 +439,7 @@ export default function AboutPage() {
                 </p>
               </div>
             </div>
-            <a
+            <a data-track="book"
               href="https://wa.me/971567269666"
               target="_blank"
               rel="noopener noreferrer"

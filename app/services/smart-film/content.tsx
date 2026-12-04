@@ -416,7 +416,7 @@ export default function SmartFilmPage() {
                 </div>
 
                 <div className="flex items-center gap-4 flex-wrap">
-                  <a
+                  <a data-track="book"
                     href="https://wa.me/971567269666"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -894,7 +894,7 @@ export default function SmartFilmPage() {
                   ))}
                 </div>
                 <div className="flex items-center gap-4 flex-wrap">
-                  <a
+                  <a data-track="book"
                     href="https://wa.me/971567269666"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -1067,7 +1067,7 @@ export default function SmartFilmPage() {
                 </p>
 
                 <div className="flex items-center justify-center gap-4 flex-wrap">
-                  <a
+                  <a data-track="book"
                     href="https://wa.me/971567269666"
                     target="_blank"
                     rel="noopener noreferrer"

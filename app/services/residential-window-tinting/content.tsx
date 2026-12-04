@@ -208,7 +208,7 @@ export default function ResidentialWindowTintingPage() {
               ))}
             </div>
             <div className="flex gap-3 flex-wrap">
-              <a
+              <a data-track="book"
                 href="https://wa.me/971567269666"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -641,7 +641,7 @@ export default function ResidentialWindowTintingPage() {
               Book a free site survey today. Our team visits your home, recommends the right film, and provides a detailed quote- with no obligation to proceed.
             </p>
             <div className="flex gap-4 justify-center flex-wrap relative z-10">
-              <a
+              <a data-track="book"
                 href="https://wa.me/971567269666"
                 target="_blank"
                 rel="noopener noreferrer"

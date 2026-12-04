@@ -465,7 +465,7 @@ export default function Navbar() {
 
             {/* Bottom CTAs */}
             <div style={{ display: 'flex', gap: 10, marginTop: 24 }}>
-              <a data-track="book"
+              <a data-track="whatsapp"
                 href="https://wa.me/971567269666"
                 target="_blank"
                 rel="noopener noreferrer"
