@@ -231,7 +231,7 @@ export default function Navbar() {
                 <Phone size={13} aria-hidden="true" />
                 +971 56 726 9666
               </a>
-              <a
+              <a data-track="book"
                 href="https://wa.me/971567269666"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -347,7 +347,7 @@ export default function Navbar() {
                   +971 56 726 9666
                 </a>
               </div>
-              <a
+              <a data-track="book"
                 href="https://wa.me/971567269666"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -465,7 +465,7 @@ export default function Navbar() {
 
             {/* Bottom CTAs */}
             <div style={{ display: 'flex', gap: 10, marginTop: 24 }}>
-              <a
+              <a data-track="book"
                 href="https://wa.me/971567269666"
                 target="_blank"
                 rel="noopener noreferrer"

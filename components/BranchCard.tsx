@@ -29,7 +29,7 @@ export default function BranchCard({ branch }: { branch: Branch }) {
         <div className="flex items-center gap-3">
           <Phone size={15} className="text-gold flex-shrink-0" aria-hidden="true" />
           <a
-            href={`tel:${branch.phone}`}
+            href={`tel:${branch.phone.replace(/\s/g, '')}`}
             className="text-white/50 text-sm hover:text-gold transition-colors"
           >
             {branch.phone}

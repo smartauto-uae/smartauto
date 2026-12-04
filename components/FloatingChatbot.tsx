@@ -626,7 +626,7 @@ export default function FloatingChatbot() {
                       </div>
                       <div style={{ paddingLeft: 32, display: "flex", flexDirection: "column", gap: 8 }}>
                         {/* WhatsApp CTA */}
-                        <a
+                        <a data-track="book"
                           href={waLink(resolveWaMsg(msg.text))}
                           target="_blank"
                           rel="noopener noreferrer"

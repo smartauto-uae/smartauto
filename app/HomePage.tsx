@@ -731,7 +731,7 @@ export default function HomeClient() {
                     </div>
                     <div className="flex items-center gap-3">
                       <Phone size={15} style={{ color: GOLD, flexShrink: 0 }} aria-hidden="true" />
-                      <a href={`tel:${branch.phone}`} className="text-white/50 text-sm hover:text-white/80 transition-colors">{branch.phone}</a>
+                      <a href={`tel:${branch.phone.replace(/\s/g, '')}`} className="text-white/50 text-sm hover:text-white/80 transition-colors">{branch.phone}</a>
                     </div>
                     <div className="flex items-center gap-3">
                       <Clock size={15} style={{ color: GOLD, flexShrink: 0 }} aria-hidden="true" />

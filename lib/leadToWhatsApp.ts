@@ -1,12 +1,6 @@
-declare global {
-  interface Window {
-    dataLayer: unknown[]
-    gtag?: (...args: unknown[]) => void
-  }
-}
+import { track } from '@/lib/track'
 
 export const LEAD_WHATSAPP = '971547011800'
-export const ADS_FORM_LEAD_SEND_TO = 'AW-877509719/incrCNuTqrwdENf4tqID'
 
 export function buildLeadMessage(fields: Record<string, string>, source: string): string {
   const lines = [`New enquiry from ${source}`]
@@ -16,27 +10,9 @@ export function buildLeadMessage(fields: Record<string, string>, source: string)
   return lines.join('\n')
 }
 
-function redirectToWhatsApp(waUrl: string): void {
-  let done = false
-  const go = () => {
-    if (done) return
-    done = true
-    window.location.href = waUrl
-  }
-
-  if (typeof window.gtag !== 'function') {
-    go()
-    return
-  }
-
-  window.gtag('event', 'conversion', {
-    send_to: ADS_FORM_LEAD_SEND_TO,
-    transport_type: 'beacon',
-    event_callback: go,
-  })
-  window.setTimeout(go, 800)
-}
-
+// Form sends count as one Book (method: form). Tag Manager forwards book_click to GA4 and Google Ads.
+// WhatsApp opens as soon as Tag Manager confirms (eventCallback), or after 800 ms at the latest,
+// or immediately if tracking throws, so the customer is never stuck on the form.
 export function submitLeadToWhatsApp({
   formName,
   service,
@@ -50,16 +26,29 @@ export function submitLeadToWhatsApp({
   fields: Record<string, string>
   source: string
 }): void {
-  window.dataLayer = window.dataLayer || []
-  window.dataLayer.push({
-    event: 'generate_lead',
-    form_name: formName,
-    service: service || '',
-    branch: branch || '',
-    lead_channel: 'whatsapp',
-  })
-
   const message = buildLeadMessage(fields, source)
   const waUrl = `https://wa.me/${LEAD_WHATSAPP}?text=${encodeURIComponent(message)}`
-  redirectToWhatsApp(waUrl)
+
+  let done = false
+  const go = () => {
+    if (done) return
+    done = true
+    window.location.href = waUrl
+  }
+
+  try {
+    track('book_click', {
+      method: 'form',
+      form_name: formName,
+      service: service || '',
+      branch: branch || '',
+      lead_channel: 'whatsapp',
+      eventCallback: go,
+      eventTimeout: 800,
+    })
+  } catch {
+    go()
+    return
+  }
+  window.setTimeout(go, 800)
 }

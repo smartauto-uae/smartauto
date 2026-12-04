@@ -268,7 +268,7 @@ export default function WindowTintingPage() {
             </div>
 
             <div className="flex gap-3 flex-wrap">
-              <a
+              <a data-track="book"
                 href="https://wa.me/971567269666"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -642,7 +642,7 @@ export default function WindowTintingPage() {
                   <div>
                     <h3 className="text-white font-semibold text-base mb-1">{b.name}</h3>
                     <p className="text-white/45 text-sm mb-2">{b.address}</p>
-                    <a href={`tel:${b.phone}`} className="text-sm font-medium" style={{ color: GOLD }}>{b.phone}</a>
+                    <a href={`tel:${b.phone.replace(/\s/g, '')}`} className="text-sm font-medium" style={{ color: GOLD }}>{b.phone}</a>
                   </div>
                 </div>
               </motion.div>
@@ -698,7 +698,7 @@ export default function WindowTintingPage() {
             4 branches across Dubai &amp; Sharjah- or book our mobile doorstep tinting service at your home or office. Free inspection. No hidden charges. Up to 15-Year warranty.
           </p>
           <div className="flex gap-4 justify-center flex-wrap">
-            <a
+            <a data-track="book"
               href="https://wa.me/971567269666"
               target="_blank"
               rel="noopener noreferrer"

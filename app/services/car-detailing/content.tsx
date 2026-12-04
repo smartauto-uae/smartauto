@@ -269,7 +269,7 @@ export default function CarDetailingPage() {
             </div>
 
             <div className="flex gap-3 flex-wrap">
-              <a
+              <a data-track="book"
                 href="https://wa.me/971567269666"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -509,7 +509,7 @@ export default function CarDetailingPage() {
                 ))}
               </div>
             </div>
-            <a href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-black" style={{ background: goldGrad }}>
+            <a data-track="book" href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-black" style={{ background: goldGrad }}>
               Book Interior Detail <ArrowRight size={15} />
             </a>
           </motion.div>
@@ -571,7 +571,7 @@ export default function CarDetailingPage() {
               Packages from AED 299 · 4 branches across Dubai &amp; Sharjah · Free inspection · No hidden charges · Open every day
             </p>
             <div className="flex gap-4 justify-center flex-wrap">
-              <a href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm text-black" style={{ background: goldGrad }}>
+              <a data-track="book" href="https://wa.me/971567269666" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm text-black" style={{ background: goldGrad }}>
                 Book on WhatsApp <ArrowRight size={15} />
               </a>
               <a href="tel:+971567269666" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm border" style={{ color: GOLD, borderColor: 'rgba(201,168,76,0.3)', background: 'rgba(201,168,76,0.05)' }}>

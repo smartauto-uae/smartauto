@@ -354,7 +354,7 @@ export default function ContactPage() {
                     <div className="flex items-center gap-3">
                       <Phone size={14} style={{ color: 'rgba(201,168,76,0.5)', flexShrink: 0 }} aria-hidden="true" />
                       <a
-                        href={`tel:${branch.phone}`}
+                        href={`tel:${branch.phone.replace(/\s/g, '')}`}
                         className="text-white/50 text-[13px] hover:text-white transition-colors"
                       >
                         {branch.phone}

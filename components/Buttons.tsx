@@ -3,12 +3,16 @@
 import Link from 'next/link'
 import { ReactNode } from 'react'
 
+export type BtnTrack = 'book' | 'whatsapp' | 'call'
+
 export function GoldBtn({
   href,
   children,
+  track,
 }: {
   href: string
   children: ReactNode
+  track?: BtnTrack
 }) {
   const isExternal = href.startsWith('http') || href.startsWith('tel:') || href.startsWith('https://wa')
   const cls =
@@ -17,13 +21,13 @@ export function GoldBtn({
 
   if (isExternal) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={cls} style={style}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={cls} style={style} data-track={track}>
         {children}
       </a>
     )
   }
   return (
-    <Link href={href} className={cls} style={style}>
+    <Link href={href} className={cls} style={style} data-track={track}>
       {children}
     </Link>
   )
@@ -32,9 +36,11 @@ export function GoldBtn({
 export function OutlineBtn({
   href,
   children,
+  track,
 }: {
   href: string
   children: ReactNode
+  track?: BtnTrack
 }) {
   const isExternal = href.startsWith('http') || href.startsWith('tel:') || href.startsWith('https://wa')
   const cls =
@@ -42,13 +48,13 @@ export function OutlineBtn({
 
   if (isExternal) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={cls} data-track={track}>
         {children}
       </a>
     )
   }
   return (
-    <Link href={href} className={cls}>
+    <Link href={href} className={cls} data-track={track}>
       {children}
     </Link>
   )

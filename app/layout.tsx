@@ -4,6 +4,7 @@ import Script from "next/script"
 import "./globals.css"
 import Navbar from "@/components/Navbar"
 import ChatbotWrapper from "@/components/ChatbotWrapper"
+import ClickTracker from "@/components/ClickTracker"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -322,6 +323,7 @@ gtag('config', 'AW-877509719');`,
         <Navbar />
         {children}
         <ChatbotWrapper />
+        <ClickTracker />
       </body>
     </html>
   )
