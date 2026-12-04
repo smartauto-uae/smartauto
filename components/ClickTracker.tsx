@@ -4,28 +4,31 @@ import { useEffect } from 'react'
 import { track, type TrackEvent } from '@/lib/track'
 
 // One global click listener for the whole site (mounted once in app/layout.tsx).
-// Every tap lands in exactly ONE bucket:
-//   1. inside [data-track="book|whatsapp|call"]  -> that bucket (so a Book button that
-//      opens wa.me counts as Book only, never as WhatsApp too)
-//   2. tel: link                                  -> call_click
-//   3. WhatsApp link (wa.me, wa.link, whatsapp.com, whatsapp:) -> whatsapp_click
-// Only new "Book" buttons need data-track="book". Plain WhatsApp and tel: links are caught automatically.
-
-const BUCKETS: Record<string, TrackEvent> = {
-  book: 'book_click',
-  whatsapp: 'whatsapp_click',
-  call: 'call_click',
-}
+// Every WhatsApp-opening tap (Book, Quote, WhatsApp, or any other label) is
+// one whatsapp_click. tel: taps are call_click. data-track="book" is only a
+// marker; it never produces book_click.
+// Keep one event per tap.
 
 const WHATSAPP_HOST = /(^|\.)(wa\.me|wa\.link|whatsapp\.com)$/i
 
-function bucketFromLink(a: HTMLAnchorElement | null): TrackEvent | null {
-  if (!a) return null
+function isWhatsAppLink(a: HTMLAnchorElement | null): boolean {
+  if (!a) return false
   const raw = (a.getAttribute('href') || '').trim().toLowerCase()
-  if (raw.startsWith('tel:')) return 'call_click'
-  if (raw.startsWith('whatsapp:')) return 'whatsapp_click'
-  if (WHATSAPP_HOST.test(a.hostname)) return 'whatsapp_click'
-  return null
+  if (raw.startsWith('whatsapp:')) return true
+  return WHATSAPP_HOST.test(a.hostname)
+}
+
+function isTelLink(a: HTMLAnchorElement | null): boolean {
+  if (!a) return false
+  return (a.getAttribute('href') || '').trim().toLowerCase().startsWith('tel:')
+}
+
+function visibleLabel(el: Element | null): string {
+  const text = (el?.textContent || '').replace(/\s+/g, ' ').trim()
+  if (text) return text.slice(0, 100)
+  if (!el) return ''
+  const fallback = (el.getAttribute('aria-label') || el.getAttribute('title') || '').replace(/\s+/g, ' ').trim()
+  return fallback.slice(0, 100)
 }
 
 export default function ClickTracker() {
@@ -42,20 +45,21 @@ export default function ClickTracker() {
 
         const link = target.closest('a') as HTMLAnchorElement | null
         const tagged = target.closest('[data-track]')
-        let event: TrackEvent | null = null
+        const tag = (tagged?.getAttribute('data-track') || '').trim().toLowerCase()
 
-        if (tagged) event = BUCKETS[(tagged.getAttribute('data-track') || '').trim().toLowerCase()] || null
-        if (!event) event = bucketFromLink(link)
+        let event: TrackEvent | null = null
+        if (tag === 'call' || isTelLink(link)) event = 'call_click'
+        else if (tag === 'book' || tag === 'whatsapp' || isWhatsAppLink(link)) event = 'whatsapp_click'
         if (!event) return
 
-        // Prefer the tagged element's own link text, fall back to the nearest link.
         const labelEl = tagged || link
-        const link_text = (labelEl?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100)
+        const label = visibleLabel(labelEl)
 
         track(event, {
           method: 'button',
+          button_label: label,
           link_url: link?.href || '',
-          link_text,
+          link_text: label,
           page_path: window.location.pathname,
           page_location: window.location.href,
         })

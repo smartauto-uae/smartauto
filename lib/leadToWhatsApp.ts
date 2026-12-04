@@ -10,7 +10,7 @@ export function buildLeadMessage(fields: Record<string, string>, source: string)
   return lines.join('\n')
 }
 
-// Form sends count as one Book (method: form). Tag Manager forwards book_click to GA4 and Google Ads.
+// Form sends count as one whatsapp_click (method: form). Tag Manager forwards it to GA4 and Google Ads.
 // WhatsApp opens as soon as Tag Manager confirms (eventCallback), or after 800 ms at the latest,
 // or immediately if tracking throws, so the customer is never stuck on the form.
 export function submitLeadToWhatsApp({
@@ -37,7 +37,7 @@ export function submitLeadToWhatsApp({
   }
 
   try {
-    track('book_click', {
+    track('whatsapp_click', {
       method: 'form',
       form_name: formName,
       service: service || '',
