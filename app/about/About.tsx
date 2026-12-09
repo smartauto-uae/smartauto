@@ -634,14 +634,8 @@ export default function AboutPage() {
               border: '1px solid rgba(255,255,255,0.06)',
             }}
           >
-            <div className="flex gap-1" aria-label="5 out of 5 stars average">
-              {[...Array(5)].map((_, j) => (
-                <Star key={j} size={18} fill={GOLD} style={{ color: GOLD }} aria-hidden="true" />
-              ))}
-            </div>
             <p className="text-white/60 text-sm">
-              <strong className="text-white font-semibold">4.9 / 5.0</strong> average across 600+ verified Google reviews
-              &nbsp;·&nbsp; Dubai &amp; Sharjah
+              Verified Google reviews from UAE customers &nbsp;·&nbsp; Dubai &amp; Sharjah
             </p>
           </motion.div>
         </div>

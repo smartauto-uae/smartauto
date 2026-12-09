@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import { googleRatingLine, ratingsAsOf, type BranchRatingKey } from '@/data/branchRatings'
 
 // ─── DESIGN TOKENS ──────────────────────────────────────────────────────────
 const GOLD  = '#C9A84C'
@@ -217,13 +218,22 @@ const testimonials = [
   },
 ]
 
-const branches = [
+const branches: {
+  city: string
+  name: string
+  address: string
+  phone: string
+  mapUrl: string
+  hours: string
+  ratingKey: BranchRatingKey
+}[] = [
   {
     city: 'Dubai', name: 'Smart Auto MotorCity',
     address: 'First Avenue Mall, Basement Pink Parking, Tourin Boulevard Road, Motor City, Dubai',
     phone: '+971 56 726 9666',
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=Smart+Auto+Motorcity+First+Avenue+Mall+Dubai',
     hours: '11:00 AM – 9:00 PM · Every Day',
+    ratingKey: 'motorcity',
   },
   {
     city: 'Dubai', name: 'Smart Auto Al Quoz',
@@ -231,6 +241,7 @@ const branches = [
     phone: '+971 56 726 9666',
     mapUrl: 'https://maps.app.goo.gl/dMBKEHxWbMEHH3ZAA',
     hours: '11:00 AM – 9:30 PM · Every Day',
+    ratingKey: 'alquoz',
   },
   {
     city: 'Dubai', name: 'Smart Auto Mirdif',
@@ -238,6 +249,7 @@ const branches = [
     phone: '+971 55 782 3731',
     mapUrl: 'https://maps.app.goo.gl/GrH4wePJkpzsXApU6',
     hours: '11:00 AM – 10:00 PM · Every Day',
+    ratingKey: 'mirdif',
   },
   {
     city: 'Sharjah', name: 'Smart Auto Sharjah',
@@ -245,6 +257,7 @@ const branches = [
     phone: '+971 56 425 5770',
     mapUrl: 'https://maps.app.goo.gl/UiRuRcVsk66LFFYW9',
     hours: '10:00 AM – 10:00 PM · Every Day',
+    ratingKey: 'sharjah',
   },
 ]
 
@@ -329,7 +342,7 @@ export default function HomeClient() {
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
           >
             <Star size={11} fill={GOLD} aria-hidden="true" />
-            600+ Google Reviews · 4 Branches in Dubai &amp; Sharjah
+            600+ Google reviews across our 4 branches
             <Star size={11} fill={GOLD} aria-hidden="true" />
           </motion.div>
 
@@ -706,9 +719,10 @@ export default function HomeClient() {
         <div className="w-full max-w-7xl mx-auto px-6">
           <motion.div ref={branchesRef} variants={fadeUp} initial="hidden" animate={brInView ? 'show' : 'hidden'}>
             <SectionHeader eyebrow="Car Tinting & Car Protection Near Me" title="4 Branches Across" highlight="the UAE" />
-            <p className="text-center text-white/40 text-sm -mt-10 mb-10 max-w-xl mx-auto">
+            <p className="text-center text-white/40 text-sm -mt-10 mb-3 max-w-xl mx-auto">
               Car window tinting in Al Quoz, PPF in MotorCity, ceramic coating in Mirdif, or car protection in Sharjah- Smart Auto UAE is always near you.
             </p>
+            <p className="text-center text-white/30 text-[12px] mb-10">{ratingsAsOf}</p>
           </motion.div>
 
           <motion.div className="flex justify-center mb-10" initial={{ opacity: 0, y: 10 }} animate={brInView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.2 }}>
@@ -737,6 +751,7 @@ export default function HomeClient() {
                       <Clock size={15} style={{ color: GOLD, flexShrink: 0 }} aria-hidden="true" />
                       <span className="text-white/50 text-sm">{branch.hours}</span>
                     </div>
+                    <span className="text-white/50 text-sm">{googleRatingLine(branch.ratingKey)}</span>
                   </div>
                   <a href={branch.mapUrl} target="_blank" rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-[13px] font-semibold mt-1 no-underline hover:gap-3 transition-all duration-300"

@@ -853,7 +853,6 @@ export default function PPFPage() {
             {[...Array(5)].map((_, i) => (
               <Star key={i} size={18} fill={GOLD} style={{ color: GOLD }} aria-hidden="true" />
             ))}
-            <span className="text-white/40 text-sm ml-1">4.9 · 600+ Google Reviews</span>
           </div>
 
           <div className="flex gap-4 justify-center flex-wrap relative z-10">

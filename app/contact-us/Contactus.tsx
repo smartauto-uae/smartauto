@@ -6,6 +6,7 @@ import Navbar from '@/components/Navbar'
 import { motion } from 'framer-motion'
 import { Phone, Mail, MapPin, Clock, MessageCircle, ArrowRight, ChevronRight } from 'lucide-react'
 import { submitLeadToWhatsApp } from '@/lib/leadToWhatsApp'
+import { googleRatingLine, ratingsAsOf, type BranchRatingKey } from '@/data/branchRatings'
 const GOLD = '#C9A84C'
 const GOLD2 = '#E8C96A'
 const GOLD3 = '#A07830'
@@ -16,7 +17,18 @@ const fadeUp    = { hidden: { opacity: 0, y: 28 }, show: (i = 0) => ({ opacity: 
 const fadeLeft  = { hidden: { opacity: 0, x: -28 }, show: { opacity: 1, x: 0, transition: { duration: 0.7, ease } } }
 const fadeRight = { hidden: { opacity: 0, x: 28 },  show: { opacity: 1, x: 0, transition: { duration: 0.7, ease } } }
 
-const branches = [
+const branches: {
+  name: string
+  badge: string | null
+  city: string
+  address: string
+  phone: string
+  whatsapp: string
+  hours: string
+  days: string
+  mapsUrl: string
+  ratingKey: BranchRatingKey
+}[] = [
   {
     name: 'MotorCity',
     badge: 'Main Branch',
@@ -27,6 +39,7 @@ const branches = [
     hours: '11:00 AM – 9:00 PM',
     days: 'Every Day',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Smart+Auto+Motorcity+First+Avenue+Mall+Dubai',
+    ratingKey: 'motorcity',
   },
   {
     name: 'Al Quoz',
@@ -38,6 +51,7 @@ const branches = [
     hours: '11:00 AM – 9:30 PM',
     days: 'Every Day',
     mapsUrl: 'https://maps.app.goo.gl/8vJPuX6hW9pg1TH8A',
+    ratingKey: 'alquoz',
   },
   {
     name: 'Mirdif · Uptown Mall',
@@ -49,6 +63,7 @@ const branches = [
     hours: '11:00 AM – 10:00 PM',
     days: 'Every Day',
     mapsUrl: 'https://maps.app.goo.gl/T1NayCGQyPM8Boow9',
+    ratingKey: 'mirdif',
   },
   {
     name: 'Central Mall',
@@ -60,6 +75,7 @@ const branches = [
     hours: '10:00 AM – 10:00 PM',
     days: 'Every Day',
     mapsUrl: 'https://maps.app.goo.gl/6RoVE97RGNunSFXd9',
+    ratingKey: 'sharjah',
   },
 ]
 
@@ -297,6 +313,7 @@ export default function ContactPage() {
               Walk in, call ahead, or book a free on-site consultation. All branches open every
               day including weekends and public holidays.
             </p>
+            <p className="text-white/30 text-[12px] text-center mt-3">{ratingsAsOf}</p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -367,6 +384,7 @@ export default function ContactPage() {
                         {'  ·  '}{branch.days}
                       </p>
                     </div>
+                    <p className="text-white/50 text-[13px]">{googleRatingLine(branch.ratingKey)}</p>
                   </div>
 
                   <div
@@ -599,11 +617,13 @@ export default function ContactPage() {
                       <div>
                         <p className="text-white text-[13px] font-medium">{b.name}</p>
                         <p className="text-white/30 text-[11px]">{b.city}</p>
+                        <p className="text-white/30 text-[11px]">{googleRatingLine(b.ratingKey)}</p>
                       </div>
                       <p className="text-white/50 text-[12px] text-right leading-snug">{b.hours}</p>
                     </div>
                   ))}
                 </div>
+                <p className="text-white/30 text-[11px] mt-4">{ratingsAsOf}</p>
                 <div
                   className="mt-5 pt-5 flex items-center gap-2"
                   style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}

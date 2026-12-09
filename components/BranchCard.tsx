@@ -9,6 +9,7 @@ interface Branch {
   phone: string
   mapUrl: string
   hours?: string
+  rating?: string
 }
 
 export default function BranchCard({ branch }: { branch: Branch }) {
@@ -40,6 +41,9 @@ export default function BranchCard({ branch }: { branch: Branch }) {
             <Clock size={15} className="text-gold flex-shrink-0" aria-hidden="true" />
             <span className="text-white/50 text-sm">{branch.hours}</span>
           </div>
+        )}
+        {branch.rating && (
+          <span className="text-white/50 text-sm">{branch.rating}</span>
         )}
       </div>
 

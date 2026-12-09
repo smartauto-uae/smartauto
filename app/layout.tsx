@@ -133,11 +133,6 @@ const structuredData = [
     "currenciesAccepted": "AED",
     "paymentAccepted": "Cash, Credit Card",
     "areaServed": ["Dubai", "Sharjah", "UAE"],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "1284",
-    },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Car & Surface Protection Services",
