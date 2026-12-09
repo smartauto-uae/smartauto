@@ -419,7 +419,7 @@ export default function HomeClient() {
               { value: '600+', label: 'Google Reviews' },
               { value: '4',    label: 'Branches' },
               { value: '15+',  label: 'Years in UAE' },
-              { value: '5★',   label: 'Avg Rating' },
+              { value: '4.7+', label: 'on Google' },
             ].map((s, i) => (
               <div key={s.label} className={`text-center px-3 ${i !== 3 ? 'border-r' : ''}`} style={{ borderColor: 'rgba(201,168,76,0.15)' }}>
                 <div className="font-bold leading-none mb-1.5"
@@ -679,11 +679,7 @@ export default function HomeClient() {
       <section id="testimonials" className="py-24" style={{ backgroundColor: '#080808' }}>
         <div className="w-full max-w-7xl mx-auto px-6">
           <motion.div ref={testimonialsRef} variants={fadeUp} initial="hidden" animate={tInView ? 'show' : 'hidden'}>
-            <SectionHeader eyebrow="600+ Verified Google Reviews" title="Trusted Car Protection in" highlight="the UAE" />
-            <div className="flex items-center justify-center gap-2 -mt-10 mb-14">
-              {[...Array(5)].map((_, i) => <Star key={i} size={20} fill={GOLD} style={{ color: GOLD }} aria-hidden="true" />)}
-              <span className="text-white/50 text-sm ml-2">4.9 / 5 · Smart Auto UAE</span>
-            </div>
+            <SectionHeader eyebrow="600+ Google Reviews" title="Trusted Car Protection in" highlight="the UAE" />
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

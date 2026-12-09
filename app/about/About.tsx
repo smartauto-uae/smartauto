@@ -20,7 +20,7 @@ const fadeRight = { hidden: { opacity: 0, x: 28 },  show: { opacity: 1, x: 0, tr
 const stats = [
   { value: '15+',  label: 'Years in UAE',        desc: 'Trusted for 15+ years across Dubai & Sharjah' },
   { value: '50K+', label: 'Happy Customers',      desc: 'Trusted by vehicle and homeowners across UAE' },
-  { value: '600+', label: '5-Star Reviews',       desc: 'Verified Google reviews from real UAE customers' },
+  { value: '600+', label: 'Google Reviews',       desc: 'Google reviews from real UAE customers' },
   { value: '4',    label: 'Branches',             desc: 'MotorCity · Al Quoz · Mirdif · Sharjah' },
 ]
 
@@ -112,7 +112,7 @@ const values = [
   {
     icon: Heart,
     title: 'Customer First',
-    desc: 'Over 50,000 UAE customers and 600+ verified 5-star Google reviews reflect one principle- if the customer is not satisfied, the job is not done.',
+    desc: 'Over 50,000 UAE customers and 600+ Google reviews reflect one principle- if the customer is not satisfied, the job is not done.',
   },
   {
     icon: Users,
@@ -575,7 +575,7 @@ export default function AboutPage() {
               className="font-bold text-white text-center"
               style={{ fontFamily: 'var(--font-playfair),serif', fontSize: 'clamp(1.8rem,3vw,2.8rem)' }}
             >
-              600+ Verified{' '}
+              600+{' '}
               <span
                 style={{
                   background: goldGrad,
@@ -584,11 +584,11 @@ export default function AboutPage() {
                   backgroundClip: 'text',
                 }}
               >
-                5-Star Reviews
+                Google Reviews
               </span>
             </h2>
             <p className="text-white/40 text-sm text-center mt-4 max-w-xl mx-auto">
-              Over 600 verified Google reviews from UAE customers across automotive, residential, commercial, and marine projects.
+              Over 600 Google reviews from UAE customers across automotive, residential, commercial, and marine projects.
             </p>
           </motion.div>
 
@@ -635,7 +635,7 @@ export default function AboutPage() {
             }}
           >
             <p className="text-white/60 text-sm">
-              Verified Google reviews from UAE customers &nbsp;·&nbsp; Dubai &amp; Sharjah
+              Google reviews from UAE customers &nbsp;·&nbsp; Dubai &amp; Sharjah
             </p>
           </motion.div>
         </div>

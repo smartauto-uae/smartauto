@@ -99,7 +99,7 @@ export const whyFeatures = [
   },
   {
     title: '50,000+ Clients Served',
-    body: 'Rated 4.9 stars across Dubai and Sharjah. Trusted by luxury and everyday car owners alike.',
+    body: '600+ Google reviews across our 4 branches in Dubai and Sharjah. Trusted by luxury and everyday car owners alike.',
   },
   {
     title: 'Premium Materials Only',

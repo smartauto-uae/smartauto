@@ -306,7 +306,7 @@ const faqs: {
     id: 'general-experience',
     category: 'general',
     q: 'How long has Smart Auto UAE been in business?',
-    a: 'Smart Auto UAE has 15+ years of experience in window tinting, PPF, ceramic coating, and surface protection. We have served over 50,000 customers across automotive, residential, commercial, and marine segments and hold over 600 verified 5-star Google reviews.',
+    a: 'Smart Auto UAE has 15+ years of experience in window tinting, PPF, ceramic coating, and surface protection. We have served over 50,000 customers across automotive, residential, commercial, and marine segments. Our Google rating for each branch, as of Dec 2026: MotorCity 4.7 from 297 reviews, Al Quoz 4.7 from 139 reviews, Mirdif 4.8 from 178 reviews, Sharjah 4.9 from 53 reviews.',
     tags: ['experience', 'history', 'established'],
   },
 ]

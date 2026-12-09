@@ -142,7 +142,7 @@ const faqs = [
   },
   {
     q: 'Why choose Smart Auto UAE for car window tinting in Dubai?',
-    a: 'Smart Auto UAE is a UAE authorised distributor and installer for 3M, Totalgard, and Global USA window films. We have 4 branches across Dubai and Sharjah, over 600 verified Google reviews, certified technicians, and offer warranties of up to 15 years. We also offer mobile doorstep tinting across Dubai.',
+    a: 'Smart Auto UAE is a UAE authorised distributor and installer for 3M, Totalgard, and Global USA window films. We have 4 branches across Dubai and Sharjah, over 600 Google reviews, certified technicians, and offer warranties of up to 15 years. We also offer mobile doorstep tinting across Dubai.',
   },
   {
     q: 'Do you offer car tinting services across Dubai?',

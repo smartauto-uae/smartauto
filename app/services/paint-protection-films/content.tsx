@@ -4,7 +4,7 @@ import Footer from '@/components/Footer'
 import Navbar from '@/components/Navbar'
 import PpfMobileStickyBar from '@/components/PpfMobileStickyBar'
 import { motion } from 'framer-motion'
-import { CheckCircle, ArrowRight, Phone, Shield, Star } from 'lucide-react'
+import { CheckCircle, ArrowRight, Phone, Shield } from 'lucide-react'
 import type { Metadata } from 'next'
 
 const GOLD = '#C9A84C'
@@ -848,12 +848,6 @@ export default function PPFPage() {
           <p className="text-white/45 text-base mb-8 max-w-lg mx-auto relative z-10">
             Free inspection · Transparent pricing · Up to 12-year warranty · 4 branches across Dubai &amp; Sharjah · Open every day
           </p>
-
-          <div className="flex items-center justify-center gap-3 mb-8 flex-wrap relative z-10">
-            {[...Array(5)].map((_, i) => (
-              <Star key={i} size={18} fill={GOLD} style={{ color: GOLD }} aria-hidden="true" />
-            ))}
-          </div>
 
           <div className="flex gap-4 justify-center flex-wrap relative z-10">
             <a data-track="book"

@@ -1098,7 +1098,7 @@ export default function SmartFilmPage() {
                     { icon: Clock,    label: "Free site visit" },
                     { icon: Award,    label: "Applicator" },
                     { icon: Shield,   label: "Manufacturer warranty" },
-                    { icon: Star,     label: "600+ five-star reviews" },
+                    { icon: Star,     label: "600+ Google reviews" },
                   ].map((t) => (
                     <div key={t.label} className="flex items-center gap-2">
                       <t.icon size={13} style={{ color: gold, flexShrink: 0 }} />
