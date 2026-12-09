@@ -66,6 +66,16 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/blog/best-window-tinting-in-uae-premium-car-tinting',
+        destination: 'https://www.smartautouae.ae/blog',
+        statusCode: 301,
+      },
+      {
+        source: '/blog/best-window-tinting-in-uae-premium-car-tinting/',
+        destination: 'https://www.smartautouae.ae/blog',
+        statusCode: 301,
+      },
+      {
         source: '/ceramic-coating',
         destination: '/services/nano-ceramic-coating',
         permanent: true,
