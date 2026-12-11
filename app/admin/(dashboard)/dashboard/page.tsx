@@ -19,32 +19,17 @@ type SeoSummary = {
   total: number; complete: number; incomplete: number
   noTitle: number; noDesc: number; noOgImage: number
 }
-type RecentPost = {
-  id: string; title: string; slug: string
-  status: 'published' | 'draft'; created_at: string
-}
 type DashboardData = {
-  seo: SeoSummary; recentPosts: RecentPost[]; totalPosts: number
+  seo: SeoSummary
 }
 
 const QUICK_LINKS = [
-  { label: 'Edit SEO',      href: '/admin/seo',      icon: Search,        desc: 'Manage metadata for all pages' },
-  { label: 'New Blog Post', href: '/admin/blog/new',  icon: FileText,      desc: 'Write and publish a new article' },
-  { label: 'View Site',     href: '/',                icon: Globe,         desc: 'Open smartautouae.com', external: true },
+  { label: 'Edit SEO',  href: '/admin/seo', icon: Search, desc: 'Manage metadata for all pages' },
+  { label: 'View Site', href: '/',           icon: Globe,  desc: 'Open smartautouae.com', external: true },
 ]
 
 function pct(n: number, total: number) {
   return total ? Math.round((n / total) * 100) : 0
-}
-
-function timeAgo(dateStr: string) {
-  const diff  = Date.now() - new Date(dateStr).getTime()
-  const mins  = Math.floor(diff / 60000)
-  const hours = Math.floor(diff / 3600000)
-  const days  = Math.floor(diff / 86400000)
-  if (mins  < 60) return `${mins}m ago`
-  if (hours < 24) return `${hours}h ago`
-  return `${days}d ago`
 }
 
 function StatCard({ label, value, sub, icon: Icon, accent = false }: {
@@ -180,12 +165,11 @@ export default function AdminDashboardPage() {
       {/* ── KPI row ── */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
         {loading ? (
-          [128, 128, 128, 128].map((h, i) => <Skeleton key={i} h={h} />)
+          [128, 128, 128].map((h, i) => <Skeleton key={i} h={h} />)
         ) : data ? (
           <>
             <StatCard label="SEO Score"  value={`${seoScore}%`}     sub={`${data.seo.complete} of ${data.seo.total} pages complete`} icon={TrendingUp}   accent />
             <StatCard label="SEO Pages"  value={data.seo.total}      sub={`${data.seo.incomplete} need attention`}                    icon={Search} />
-            <StatCard label="Blog Posts" value={data.totalPosts}     sub="Total published + drafts"                                   icon={FileText} />
             <StatCard label="Incomplete" value={data.seo.incomplete} sub="Pages missing SEO data"                                     icon={AlertCircle} />
           </>
         ) : null}
@@ -267,77 +251,6 @@ export default function AdminDashboardPage() {
 
         {/* Right column */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-
-          {/* Recent posts */}
-          <div style={{ background: '#fafaf9', border: '1px solid #e8e3d8', borderRadius: '0.75rem', padding: '1.5rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-              <h2 style={{ fontSize: '0.9rem', fontWeight: 600, color: '#1a1814' }}>Recent Posts</h2>
-              <Link href="/admin/blog" style={{ fontSize: '0.75rem', fontWeight: 600, color: GOLD, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 4 }}>
-                View all <ArrowRight size={11} />
-              </Link>
-            </div>
-
-            {loading ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                {[1,2,3,4].map(i => <Skeleton key={i} h={44} />)}
-              </div>
-            ) : data?.recentPosts.length ? (
-              <div>
-                {data.recentPosts.map((post, i) => (
-                  <Link
-                    key={post.id}
-                    href={`/admin/blog/edit/${post.id}`}
-                    style={{
-                      display: 'flex', alignItems: 'center', gap: '0.75rem',
-                      padding: '0.65rem 0',
-                      borderBottom: i < data.recentPosts.length - 1 ? '1px solid #ede8de' : 'none',
-                      textDecoration: 'none',
-                    }}
-                  >
-                    <div style={{
-                      width: 32, height: 32, borderRadius: '0.4rem', flexShrink: 0,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      background: post.status === 'published' ? '#f0fdf4' : '#f5f3ef',
-                      border: `1px solid ${post.status === 'published' ? '#86efac' : '#e8e3d8'}`,
-                    }}>
-                      {post.status === 'published'
-                        ? <CheckCircle size={13} style={{ color: '#16a34a' }} aria-hidden="true" />
-                        : <Clock       size={13} style={{ color: '#7a7264' }} aria-hidden="true" />
-                      }
-                    </div>
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <p style={{ fontSize: '0.82rem', fontWeight: 500, color: '#1a1814', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                        {post.title}
-                      </p>
-                      <p style={{ fontSize: '0.7rem', color: '#b8b0a0' }}>{timeAgo(post.created_at)}</p>
-                    </div>
-                    <span style={{
-                      fontSize: '0.65rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em',
-                      padding: '0.2rem 0.6rem', borderRadius: 999, flexShrink: 0,
-                      background: post.status === 'published' ? '#f0fdf4' : '#f5f3ef',
-                      border: `1px solid ${post.status === 'published' ? '#86efac' : '#e8e3d8'}`,
-                      color: post.status === 'published' ? '#16a34a' : '#7a7264',
-                    }}>
-                      {post.status}
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            ) : (
-              <div style={{ padding: '2.5rem 0', textAlign: 'center' }}>
-                <FileText size={28} style={{ color: '#d4cfc8', margin: '0 auto 0.75rem' }} aria-hidden="true" />
-                <p style={{ fontSize: '0.82rem', color: '#7a7264', marginBottom: '0.75rem' }}>No blog posts yet</p>
-                <Link href="/admin/blog/new" style={{
-                  display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
-                  padding: '0.5rem 1rem', borderRadius: '0.5rem',
-                  background: GOLD, color: '#fff',
-                  fontSize: '0.8rem', fontWeight: 600, textDecoration: 'none',
-                }}>
-                  Write first post <ArrowRight size={13} />
-                </Link>
-              </div>
-            )}
-          </div>
 
           {/* Quick actions */}
           <div style={{ background: '#fafaf9', border: '1px solid #e8e3d8', borderRadius: '0.75rem', padding: '1.5rem' }}>

@@ -16,7 +16,6 @@ const goldBorder = '#e8d48a'
 const PAGE_TITLES: Record<string, { title: string; subtitle?: string }> = {
   '/admin':           { title: 'Dashboard',  subtitle: 'Overview of your site activity' },
   '/admin/analytics': { title: 'Analytics',  subtitle: 'Traffic, sessions and conversions' },
-  '/admin/blog':      { title: 'Blog Posts', subtitle: 'Manage articles and drafts' },
   '/admin/media':     { title: 'Media',      subtitle: 'Images and uploaded files' },
   '/admin/services':  { title: 'Services',   subtitle: 'Manage service pages' },
   '/admin/seo':       { title: 'SEO',        subtitle: 'Page metadata and rankings' },
@@ -29,7 +28,6 @@ const PAGE_TITLES: Record<string, { title: string; subtitle?: string }> = {
 }
 
 const QUICK_CREATE = [
-  { label: 'New Blog Post', href: '/admin/blog/new',      icon: FileText   },
   { label: 'New Service',   href: '/admin/services/new',  icon: Layers     },
   { label: 'Add Redirect',  href: '/admin/redirects/new', icon: SearchIcon },
 ]
@@ -38,7 +36,6 @@ const NOTIFICATIONS = [
   { id: 1, text: '3 new contact form messages',         time: '5m ago',  unread: true  },
   { id: 2, text: 'New review submitted (5★)',            time: '22m ago', unread: true  },
   { id: 3, text: 'Sitemap regenerated successfully',    time: '1h ago',  unread: false },
-  { id: 4, text: 'Blog post published: "Tinting Guide"', time: '3h ago', unread: false },
 ]
 
 function buildCrumbs(pathname: string) {

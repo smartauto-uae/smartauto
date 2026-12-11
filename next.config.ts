@@ -76,6 +76,16 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
       {
+        source: '/blog',
+        destination: 'https://www.smartautouae.ae/blog',
+        statusCode: 301,
+      },
+      {
+        source: '/blog/:slug*',
+        destination: 'https://www.smartautouae.ae/blog',
+        statusCode: 301,
+      },
+      {
         source: '/ceramic-coating',
         destination: '/services/nano-ceramic-coating',
         permanent: true,

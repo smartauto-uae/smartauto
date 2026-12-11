@@ -3,21 +3,9 @@
 import { supabaseAdmin } from '@/lib/supabase'
 
 export async function getDashboardData() {
-  const [seoRes, postsRes, postsCountRes] = await Promise.all([
-    supabaseAdmin.from('seo_pages').select('title, description, og_image'),
-    supabaseAdmin
-      .from('blog_posts')
-      .select('id, title, slug, status, created_at')
-      .order('created_at', { ascending: false })
-      .limit(5),
-    supabaseAdmin
-      .from('blog_posts')
-      .select('*', { count: 'exact', head: true }),
-  ])
+  const seoRes = await supabaseAdmin.from('seo_pages').select('title, description, og_image')
 
-  const seoPages   = seoRes.data   ?? []
-  const recentPosts = postsRes.data ?? []
-  const totalPosts  = postsCountRes.count ?? 0
+  const seoPages = seoRes.data ?? []
 
   const complete   = seoPages.filter(p => p.title && p.description && p.og_image).length
   const noTitle    = seoPages.filter(p => !p.title).length
@@ -33,7 +21,5 @@ export async function getDashboardData() {
       noDesc,
       noOgImage,
     },
-    recentPosts,
-    totalPosts,
   }
 }

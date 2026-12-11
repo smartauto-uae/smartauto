@@ -14,9 +14,8 @@ const GOLD  = '#b8860b'
 const GOLD2 = '#fef3c7'
 
 const NAV = [
-  { href: '/admin',          label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/admin/seo',      label: 'SEO',        icon: Search },
-  { href: '/admin/blog',     label: 'Blog',       icon: FileText },
+  { href: '/admin',     label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/admin/seo', label: 'SEO',        icon: Search },
 ]
 
 // Bottom tab bar shows only the first 5
