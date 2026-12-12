@@ -78,9 +78,9 @@ const SERVICE_INFO: Record<string, string> = {
 
 const BRANCH_HOURS: Record<string, string> = {
   "MotorCity Dubai":       "11AM – 9PM daily",
-  "Al Quoz Dubai":         "11AM – 9:30PM daily",
-  "Mirdif Dubai":          "11AM – 10PM daily",
-  "Central Mall Sharjah":  "10AM – 10PM daily",
+  "Al Quoz Dubai":         "11AM – 9PM daily",
+  "Mirdif Dubai":          "11AM – 9PM daily",
+  "Central Mall Sharjah":  "11AM – 9PM daily",
 };
 
 // ── HELPERS ────────────────────────────────────────────────────────────────

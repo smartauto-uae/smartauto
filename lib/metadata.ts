@@ -63,7 +63,7 @@ export async function getStructuredData(route: string): Promise<Record<string, u
       },
       geo: { '@type': 'GeoCoordinates', latitude: 25.0657, longitude: 55.1713 },
       openingHoursSpecification: [
-        { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '11:00', closes: '22:00' },
+        { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '11:00', closes: '21:00' },
       ],
       priceRange: '$$',
       sameAs: ['https://instagram.com/smartautouae'],

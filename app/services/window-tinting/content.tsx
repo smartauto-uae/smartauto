@@ -114,7 +114,7 @@ const process = [
 const faqs = [
   {
     q: 'Is car window tinting legal in Dubai?',
-    a: 'Yes, car window tinting in Dubai is legal when it follows UAE RTA regulations. Vehicles are permitted up to the approved tint percentage for side and rear windows. At Smart Auto UAE, we only install RTA-approved films, ensuring your vehicle remains fully compliant and inspection-ready.',
+    a: 'Yes, car window tinting in Dubai is legal when it follows UAE RTA regulations. The legal tint limit in the UAE is 50%. At Smart Auto UAE, we only install RTA-approved films, ensuring your vehicle remains fully compliant and inspection-ready.',
   },
   {
     q: 'What are the benefits of car window tinting in Dubai?',

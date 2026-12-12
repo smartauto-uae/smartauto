@@ -196,7 +196,7 @@ export const branches = [
     city: 'Sharjah',
     address: 'Sharjah, UAE',
     phone: '+971 567 269 666',
-    hours: 'Mon – Sun: 10:00 AM – 10:00 PM',
+    hours: 'Mon – Sun: 11:00 AM – 9:00 PM',
     mapsUrl: 'https://maps.app.goo.gl/6RoVE97RGNunSFXd9',
   },
 ]
@@ -210,7 +210,7 @@ export const faqs = [
   {
     question: 'How much does window tinting cost in Dubai?',
     answer:
-      'Window tinting prices in Dubai start from AED 299 depending on the type of film and vehicle size. Smart Auto UAE offers nano ceramic with UAE traffic law-compliant VLT levels.',
+      'Window tinting prices in Dubai start from AED 299 depending on the type of film and vehicle size. Smart Auto UAE offers nano ceramic films that are UAE (RTA) compliant.',
   },
   {
     question: 'How long does nano ceramic coating last in Dubai?',

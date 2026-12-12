@@ -85,7 +85,7 @@ function StatusBadge({ hours }: { hours: string }) {
       }}>
       <span className="w-1.5 h-1.5 rounded-full"
         style={{ background: isOpen ? '#22c55e' : '#ef4444', boxShadow: `0 0 6px ${isOpen ? '#22c55e' : '#ef4444'}` }} />
-      {isOpen ? `Open Now · ${hours}` : 'Closed · Opens 10:00 AM'}
+      {isOpen ? `Open Now · ${hours}` : 'Closed · Opens 11:00 AM'}
     </div>
   )
 }
@@ -170,7 +170,7 @@ const whyFeatures = [
   { title: 'Partnering Brands', description: 'Official UAE distributor and certified installer for 3M, Totalgard, Global USA and Sirius USA.', icon: Shield },
   { title: 'Up-to 15-Year Warranty', description: 'Window tinting and PPF installations are backed by a comprehensive warranty.', icon: CheckCircle },
   { title: '4 Branches UAE', description: 'MotorCity, Al Quoz, Mirdif, and Sharjah Central Mall. Always close to you.', icon: MapPin },
-  { title: 'Open Every Day', description: 'All 4 branches open 7 days a week, 11 AM to 10 PM & Sharjah Branch 10 AM to 10 PM.', icon: Clock },
+  { title: 'Open Every Day', description: 'All 4 branches open 7 days a week, 11 AM to 9 PM.', icon: Clock },
 ]
 
 const steps = [
@@ -240,7 +240,7 @@ const branches: {
     address: 'D16, Warehouse 6, behind Jotun, Al Quoz 4, Dubai, UAE',
     phone: '+971 56 726 9666',
     mapUrl: 'https://maps.app.goo.gl/dMBKEHxWbMEHH3ZAA',
-    hours: '11:00 AM – 9:30 PM · Every Day',
+    hours: '11:00 AM – 9:00 PM · Every Day',
     ratingKey: 'alquoz',
   },
   {
@@ -248,7 +248,7 @@ const branches: {
     address: 'Uptown Mirdif Mall, Mirdif, Dubai',
     phone: '+971 55 782 3731',
     mapUrl: 'https://maps.app.goo.gl/GrH4wePJkpzsXApU6',
-    hours: '11:00 AM – 10:00 PM · Every Day',
+    hours: '11:00 AM – 9:00 PM · Every Day',
     ratingKey: 'mirdif',
   },
   {
@@ -256,7 +256,7 @@ const branches: {
     address: 'Central Mall, Sharjah',
     phone: '+971 56 425 5770',
     mapUrl: 'https://maps.app.goo.gl/UiRuRcVsk66LFFYW9',
-    hours: '10:00 AM – 10:00 PM · Every Day',
+    hours: '11:00 AM – 9:00 PM · Every Day',
     ratingKey: 'sharjah',
   },
 ]
@@ -722,7 +722,7 @@ export default function HomeClient() {
           </motion.div>
 
           <motion.div className="flex justify-center mb-10" initial={{ opacity: 0, y: 10 }} animate={brInView ? { opacity: 1, y: 0 } : {}} transition={{ delay: 0.2 }}>
-            <StatusBadge hours="10:00 AM – 10:00 PM" />
+            <StatusBadge hours="11:00 AM – 9:00 PM" />
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

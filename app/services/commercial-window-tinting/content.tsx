@@ -68,7 +68,7 @@ const filmTypes = [
     name: 'Solar Control Film',
     brand: 'Totalgard · 3M',
     best: 'Offices, towers, and commercial buildings with sun-facing facades',
-    features: ['Up to 79% solar heat rejection', 'High visible light transmission maintained', 'No disruption to natural daylight', 'Reduces HVAC operating costs', '10-year commercial warranty'],
+    features: ['Up to 79% solar heat rejection', 'Keeps a clear view', 'No disruption to natural daylight', 'Reduces HVAC operating costs', '10-year commercial warranty'],
     price: 'Custom quote',
   },
   {

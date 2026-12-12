@@ -42,14 +42,14 @@ const faqs: {
     id: 'tint-legal-dubai',
     category: 'tinting',
     q: 'What is the legal window tint percentage in Dubai and UAE?',
-    a: 'Under UAE traffic law (Circular No. 86, Article 9), front side windows must allow at least 70% visible light transmission (VLT), meaning a maximum of 30% tint. Rear side windows and the rear windshield must allow at least 30% VLT, meaning a maximum of 70% tint. No aftermarket tint is permitted on the front windshield- only a factory-installed sun strip of no more than 5 inches. Smart Auto UAE installs only RTA-compliant films and advises you on the correct VLT for each window before installation.',
-    tags: ['legal', 'RTA', 'VLT', 'Dubai law'],
+    a: 'The legal tint limit in the UAE is 50%. All our films are installed to meet UAE (RTA) rules. No aftermarket tint is permitted on the front windshield- only a factory-installed sun strip of no more than 5 inches. Smart Auto UAE installs only RTA-compliant films and advises you on the correct tint for each window before installation.',
+    tags: ['legal', 'RTA', 'Dubai law'],
   },
   {
     id: 'tint-fine',
     category: 'tinting',
     q: 'What is the fine for illegal window tinting in Dubai?',
-    a: 'Fines for illegal window tinting in Dubai exceed AED 1,500 and may result in vehicle impoundment. Smart Auto UAE installs only RTA-approved films at legal VLT levels. We advise every customer on the maximum permitted tint for each window before installation.',
+    a: 'Fines for illegal window tinting in Dubai exceed AED 1,500 and may result in vehicle impoundment. Smart Auto UAE installs only RTA-approved films at legal tint levels. The legal tint limit in the UAE is 50%. We advise every customer on the maximum permitted tint for each window before installation.',
     tags: ['fine', 'penalty', 'Dubai Police', 'RTA'],
   },
   {
@@ -241,7 +241,7 @@ const faqs: {
     id: 'res-legal',
     category: 'residential',
     q: 'Is residential window tinting legal in Dubai?',
-    a: 'Yes. Residential window tinting is completely legal in Dubai and the UAE. Unlike automotive tinting, there are no government-mandated VLT restrictions for homes, apartments, or villas. You can choose any tint level based on your privacy, heat, and aesthetic requirements.',
+    a: 'Yes. Residential window tinting is completely legal in Dubai and the UAE. Unlike automotive tinting, there are no tint restrictions for homes, apartments, or villas. You can choose any tint level based on your privacy, heat, and aesthetic requirements.',
     tags: ['legal', 'Dubai law', 'residential'],
   },
   {
@@ -255,7 +255,7 @@ const faqs: {
     id: 'res-dark',
     category: 'residential',
     q: 'Will home window tinting make my rooms dark?',
-    a: 'No. Modern solar control films use spectrally selective technology to reject infrared heat and UV radiation while passing the majority of visible light. You can reject 70%+ of solar heat while keeping the glass looking nearly transparent. Smart Auto UAE carries a full range of VLT levels- from lightly tinted to virtually clear- so you can choose exactly the right balance of heat rejection, privacy, and natural light.',
+    a: 'No. Modern solar control films use spectrally selective technology to reject infrared heat and UV radiation while passing the majority of visible light. You can reject 70%+ of solar heat while keeping the glass looking nearly transparent. Smart Auto UAE carries a full range of tint levels- from lightly tinted to virtually clear- so you can choose exactly the right balance of heat rejection, privacy, and natural light.',
     tags: ['dark', 'natural light', 'spectrally selective'],
   },
   {
@@ -271,7 +271,7 @@ const faqs: {
     id: 'general-branches',
     category: 'general',
     q: 'Where are Smart Auto UAE branches located?',
-    a: 'Smart Auto UAE operates 4 branches: (1) MotorCity, Dubai- main branch, open 11AM to 9PM daily; (2) Al Quoz 4, D16 Road, Dubai- open 11AM to 9:30PM daily; (3) Uptown Mall, Mirdif, Dubai- open 11AM to 10PM daily; (4) Central Mall, Sharjah- open 10AM to 10PM daily. All branches are open every day including weekends and public holidays. Walk-ins are welcome at all locations.',
+    a: 'Smart Auto UAE operates 4 branches: (1) MotorCity, Dubai- main branch, open 11AM to 9PM daily; (2) Al Quoz 4, D16 Road, Dubai- open 11AM to 9PM daily; (3) Uptown Mall, Mirdif, Dubai- open 11AM to 9PM daily; (4) Central Mall, Sharjah- open 11AM to 9PM daily. All branches are open every day including weekends and public holidays. Walk-ins are welcome at all locations.',
     tags: ['branches', 'locations', 'opening hours'],
   },
   {

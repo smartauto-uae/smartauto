@@ -124,7 +124,7 @@ const process = [
 const faqs = [
   {
     q: 'Is residential window tinting legal in Dubai?',
-    a: 'Yes. Residential window tinting is fully legal in Dubai and the wider UAE. There are no VLT (visible light transmission) restrictions for homes, apartments, and villas- unlike automotive tinting which is regulated by the RTA.',
+    a: 'Yes. Residential window tinting is fully legal in Dubai and the wider UAE. There are no tint restrictions for homes, apartments, and villas- unlike automotive tinting which is regulated by the RTA.',
   },
   {
     q: 'How long does home window tinting last in Dubai?',
@@ -132,7 +132,7 @@ const faqs = [
   },
   {
     q: 'Will window film make my home too dark?',
-    a: "No. Modern solar control films reject heat and UV through advanced nano-ceramic and spectrally selective technology- not by darkening the glass. You can reject 70%+ of solar heat while keeping the glass looking nearly clear. We carry a full range of visible light transmission levels from lightly tinted to virtually clear.",
+    a: "No. Modern solar control films reject heat and UV through advanced nano-ceramic and spectrally selective technology- not by darkening the glass. You can reject 70%+ of solar heat while keeping the glass looking nearly clear. We carry a full range of tint levels from lightly tinted to virtually clear.",
   },
   {
     q: 'Can window film be installed on double-glazed or tinted glass?',
@@ -197,7 +197,7 @@ export default function ResidentialWindowTintingPage() {
               {[
                 'Free site survey & film consultation',
                 '3M, Totalgard & Global USA Applicator',
-                'No VLT restrictions- full range of tints',
+                'No tint restrictions- full range of tints',
                 'Villas, apartments, flat glass & skylights',
                 'Marble & surface protection film also available',
               ].map((p) => (

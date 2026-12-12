@@ -14,7 +14,7 @@ export default function StatusBadge({
   useEffect(() => {
     const now = new Date()
     const hour = now.getHours()
-    setIsOpen(hour >= 10 && hour < 22)
+    setIsOpen(hour >= 11 && hour < 21)
   }, [])
 
   const textSize = size === 'sm' ? 'text-[10px]' : 'text-[11px]'
@@ -36,7 +36,7 @@ export default function StatusBadge({
         }}
         aria-hidden="true"
       />
-      {isOpen ? `Open Now · ${hours}` : `Closed · Opens 10:00 AM`}
+      {isOpen ? `Open Now · ${hours}` : `Closed · Opens 11:00 AM`}
     </div>
   )
 }

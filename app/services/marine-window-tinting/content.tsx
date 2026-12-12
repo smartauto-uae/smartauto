@@ -72,7 +72,7 @@ const filmTypes = [
     name: 'Marine Solar Control',
     brand: '3M · Totalgard',
     best: 'All vessel types- primary heat and UV rejection',
-    features: ['90% solar heat rejection', '99% UV blockage', 'High visible light transmission', 'Resistant to salt spray and humidity', '15-Year marine warranty'],
+    features: ['90% solar heat rejection', '99% UV blockage', 'Keeps a clear view', 'Resistant to salt spray and humidity', '15-Year marine warranty'],
     price: 'Custom quote',
   },
   {

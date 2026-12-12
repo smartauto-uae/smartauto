@@ -172,7 +172,7 @@ const structuredData = [
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
         "opens": "11:00",
-        "closes": "21:30",
+        "closes": "21:00",
       },
     ],
     "priceRange": "$$",
@@ -198,7 +198,7 @@ const structuredData = [
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
         "opens": "11:00",
-        "closes": "22:00",
+        "closes": "21:00",
       },
     ],
     "priceRange": "$$",
@@ -223,8 +223,8 @@ const structuredData = [
       {
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-        "opens": "10:00",
-        "closes": "22:00",
+        "opens": "11:00",
+        "closes": "21:00",
       },
     ],
     "priceRange": "$$",
@@ -242,7 +242,7 @@ const structuredData = [
       {
         "@type": "Question",
         "name": "What is the legal tint percentage in Dubai?",
-        "acceptedAnswer": { "@type": "Answer", "text": "UAE traffic law requires front side windows to have at least 70% VLT (max 30% tint), and rear windows at least 30% VLT (max 70% tint). No aftermarket tint is permitted on the front windshield. Smart Auto UAE installs only RTA-compliant films." },
+        "acceptedAnswer": { "@type": "Answer", "text": "The legal tint limit in the UAE is 50%. All our films are installed to meet UAE (RTA) rules. No aftermarket tint is permitted on the front windshield. Smart Auto UAE installs only RTA-compliant films." },
       },
       {
         "@type": "Question",
@@ -262,7 +262,7 @@ const structuredData = [
       {
         "@type": "Question",
         "name": "Where are Smart Auto UAE branches located?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Smart Auto UAE has 4 branches: MotorCity Dubai (11AM–9PM), Al Quoz Dubai (11AM–9:30PM), Mirdif Uptown Mall Dubai (11AM–10PM), and Central Mall Sharjah (10AM–10PM). All open every day including weekends." },
+        "acceptedAnswer": { "@type": "Answer", "text": "Smart Auto UAE has 4 branches: MotorCity Dubai, Al Quoz Dubai, Mirdif Uptown Mall Dubai, and Central Mall Sharjah. All 4 branches are open every day 11AM–9PM." },
       },
     ],
   },
