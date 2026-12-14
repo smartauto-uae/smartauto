@@ -123,10 +123,26 @@ const nextConfig: NextConfig = {
     })
 
     return [
+      // /admin and /admin/* now go to the matching .ae admin page (301)
       {
         source: '/admin',
-        destination: '/admin/dashboard',
-        permanent: false,
+        destination: `${AE}/admin`,
+        statusCode: 301,
+      },
+      {
+        source: '/admin/',
+        destination: `${AE}/admin`,
+        statusCode: 301,
+      },
+      {
+        source: '/admin/:path*',
+        destination: `${AE}/admin/:path*`,
+        statusCode: 301,
+      },
+      {
+        source: '/admin/:path*/',
+        destination: `${AE}/admin/:path*`,
+        statusCode: 301,
       },
       ...pageRules,
       {
@@ -139,10 +155,10 @@ const nextConfig: NextConfig = {
         destination: `${AE}/blog`,
         statusCode: 301,
       },
-      // Final catch-all, excluding /admin, /api, /_next and static asset files
+      // Final catch-all, excluding /api, /_next and static asset files
       {
         source:
-          '/:path((?!admin$|admin/|api$|api/|_next/|.*\\.(?:ico|png|jpg|jpeg|webp|avif|svg|gif|css|js|map|txt|xml|json|woff|woff2|ttf|otf|pdf|mp4|webm|webmanifest)$).*)',
+          '/:path((?!api$|api/|_next/|.*\\.(?:ico|png|jpg|jpeg|webp|avif|svg|gif|css|js|map|txt|xml|json|woff|woff2|ttf|otf|pdf|mp4|webm|webmanifest)$).*)',
         destination: `${AE}/`,
         statusCode: 301,
       },
