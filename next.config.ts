@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  skipTrailingSlashRedirect: true,
+
   images: {
     remotePatterns: [
       {
@@ -64,51 +66,85 @@ const nextConfig: NextConfig = {
   },
 
   async redirects() {
+    const AE = 'https://www.smartautouae.ae'
+
+    // [source path on .com, destination path on .ae]
+    const pageRedirects: [string, string][] = [
+      ['/', '/'],
+      ['/about', '/why-us'],
+      ['/faq', '/'],
+      ['/contact-us', '/contact'],
+      ['/contact', '/contact'],
+      ['/services', '/services'],
+      ['/services/window-tinting', '/services/car-window-tinting-dubai-sharjah'],
+      ['/services/paint-protection-films', '/services/paint-protection-film-dubai-sharjah'],
+      ['/services/nano-ceramic-coating', '/services/nano-ceramic-coating-dubai-sharjah'],
+      ['/services/car-detailing', '/services/car-detailing-polishing-dubai-sharjah'],
+      ['/services/car-wrapping', '/services/car-wrapping-dubai-sharjah'],
+      ['/services/residential-window-tinting', '/services/villa-window-tinting-dubai-sharjah'],
+      ['/services/commercial-window-tinting', '/services/commercial-window-tinting-dubai-sharjah'],
+      ['/services/marine-window-tinting', '/services'],
+      ['/services/smart-film', '/services/switchable-smart-glass-film-dubai-sharjah'],
+      ['/landing/ppf', '/landing/ppf'],
+      ['/landing/doorstep-car-tinting', '/landing/window-tinting-home'],
+      ['/blog', '/blog'],
+      ['/ceramic-coating', '/services/nano-ceramic-coating-dubai-sharjah'],
+      ['/ppf', '/services/paint-protection-film-dubai-sharjah'],
+      ['/window-tinting', '/services/car-window-tinting-dubai-sharjah'],
+      ['/car-wrap', '/services/car-wrapping-dubai-sharjah'],
+      // Old WordPress URLs
+      ['/about-us', '/why-us'],
+      ['/window-tinting-solutions-in-dubai', '/services/car-window-tinting-dubai-sharjah'],
+      ['/bookings', '/contact'],
+      ['/feed', '/blog'],
+      ['/comments/feed', '/blog'],
+      ['/car-window-tinting-dubai', '/services/car-window-tinting-dubai-sharjah'],
+      ['/3m-window-tint-dubai', '/services/car-window-tinting-dubai-sharjah'],
+      ['/home', '/'],
+      // .ae pages that may be linked on .com with a trailing slash
+      ['/why-us', '/why-us'],
+      ['/branches', '/branches'],
+      ['/gallery', '/gallery'],
+      ['/testimonials', '/testimonials'],
+      // SEO files
+      ['/sitemap.xml', '/sitemap.xml'],
+      ['/robots.txt', '/robots.txt'],
+    ]
+
+    // Each source gets a plain rule plus a trailing-slash variant (skipTrailingSlashRedirect
+    // means Next won't normalize trailing slashes for us before redirects run).
+    const pageRules = pageRedirects.flatMap(([source, destPath]) => {
+      const destination = `${AE}${destPath}`
+      const rules = [{ source, destination, statusCode: 301 }]
+      if (source !== '/') {
+        rules.push({ source: `${source}/`, destination, statusCode: 301 })
+      }
+      return rules
+    })
+
     return [
-      {
-        source: '/blog/best-window-tinting-in-uae-premium-car-tinting',
-        destination: 'https://www.smartautouae.ae/blog',
-        statusCode: 301,
-      },
-      {
-        source: '/blog/best-window-tinting-in-uae-premium-car-tinting/',
-        destination: 'https://www.smartautouae.ae/blog',
-        statusCode: 301,
-      },
-      {
-        source: '/blog',
-        destination: 'https://www.smartautouae.ae/blog',
-        statusCode: 301,
-      },
-      {
-        source: '/blog/:slug*',
-        destination: 'https://www.smartautouae.ae/blog',
-        statusCode: 301,
-      },
-      {
-        source: '/ceramic-coating',
-        destination: '/services/nano-ceramic-coating',
-        permanent: true,
-      },
-      {
-        source: '/window-tinting',
-        destination: '/services/car-window-tinting-dubai-sharjah',
-        permanent: true,
-      },
-      {
-        source: '/ppf',
-        destination: '/services/paint-protection-films',
-        permanent: true,
-      },
-      {
-        source: '/car-wrap',
-        destination: '/services/car-wrapping-dubai-sharjah',
-        permanent: true,
-      },
       {
         source: '/admin',
         destination: '/admin/dashboard',
         permanent: false,
+      },
+      ...pageRules,
+      {
+        source: '/blog/:slug*',
+        destination: `${AE}/blog`,
+        statusCode: 301,
+      },
+      {
+        source: '/blog/:slug*/',
+        destination: `${AE}/blog`,
+        statusCode: 301,
+      },
+      // Final catch-all, excluding /admin, /api, /_next and static asset files
+      {
+        source:
+          '/:path((?!admin$|admin/|api$|api/|_next/|.*\\.(?:ico|png|jpg|jpeg|webp|avif|svg|gif|css|js|map|txt|xml|json|woff|woff2|ttf|otf|pdf|mp4|webm|webmanifest)$).*)',
+        destination: `${AE}/`,
+        statusCode: 301,
       },
     ]
   },
